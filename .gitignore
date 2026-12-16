@@ -1,0 +1,4 @@
+.claude/
+/data/
+*.xlsx
+notebook/results.json
