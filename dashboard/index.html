@@ -244,8 +244,6 @@ function init(){
   const nRW=Object.values(R.kelengkapan_rw.ringkasan).reduce((a,b)=>a+b,0);
   const stat=(l,v,s,c)=>`<div class="stat" style="--c:${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   $("mini").innerHTML=
-    stat("Dimensi normatif",K.Normatif.skor.toFixed(2),"Narkoba · Toleransi · Wawasan · HAM",tone(K.Normatif.skor))+
-    stat("Dimensi empiris",K.Empiris.skor.toFixed(2),"Kriminalitas · Kelompok Rentan",tone(K.Empiris.skor))+
     stat("Responden",fmt(m.n_bersih),`${fmt(m.n_mentah-m.n_bersih)} dibuang saat pembersihan`,"var(--accent)")+
     stat("Cakupan",`${R.kelurahan.length} kelurahan`,`${R.kecamatan.length} kecamatan · ${fmt(nRW)} RW`,"var(--accent2)");
 
