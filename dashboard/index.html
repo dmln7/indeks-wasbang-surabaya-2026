@@ -265,7 +265,7 @@ function init(){
   // kecamatan controls
   const OPT=[["Total","Rata-rata total"],["Normatif","Dimensi normatif"],["Empiris","Dimensi empiris"],...DIMS.map(d=>[d,d])];
   $("selDim").innerHTML=OPT.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
-  $("mapDim").innerHTML=$("selDim").innerHTML;
+  $("mapDim").innerHTML=OPT.filter(([v])=>v!=="Normatif"&&v!=="Empiris").map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
   $("selWil").innerHTML+=[...new Set(R.kecamatan.map(k=>k.wilayah))].sort().map(w=>`<option>${w}</option>`).join("");
   $("selDim").onchange=$("selWil").onchange=drawKec;
 
