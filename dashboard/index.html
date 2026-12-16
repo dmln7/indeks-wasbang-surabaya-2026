@@ -268,7 +268,7 @@ function init(){
 
   // kecamatan controls
   const OPT=[["Total","Rata-rata total"],["Normatif","Dimensi normatif"],["Empiris","Dimensi empiris"],...DIMS.map(d=>[d,d])];
-  $("selDim").innerHTML=OPT.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+  $("selDim").innerHTML=OPT.filter(([v])=>v!=="Normatif"&&v!=="Empiris").map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
   $("mapDim").innerHTML=OPT.filter(([v])=>v!=="Normatif"&&v!=="Empiris").map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
   $("selWil").innerHTML+=[...new Set(R.kecamatan.map(k=>k.wilayah))].sort().map(w=>`<option>${w}</option>`).join("");
   $("selDim").onchange=$("selWil").onchange=drawKec;
@@ -357,7 +357,7 @@ function drawKec(){
   const rows=R.kecamatan.filter(k=>(!w||k.wilayah===w)&&cell(k,d)!=null).sort((a,b)=>cell(b,d)-cell(a,d));
   $("kecWrap").style.height=(rows.length*24+50)+"px";
   charts.kec&&charts.kec.destroy();
-  charts.kec=new Chart($("cKec"),{type:"bar",data:{labels:rows.map(k=>`${k.nama} (n=${k[d].n})`),datasets:[{data:rows.map(k=>cell(k,d)),backgroundColor:rows.map(k=>tone(cell(k,d))),borderRadius:3}]},
+  charts.kec=new Chart($("cKec"),{type:"bar",data:{labels:rows.map(k=>k.nama),datasets:[{data:rows.map(k=>cell(k,d)),backgroundColor:rows.map(k=>tone(cell(k,d))),borderRadius:3}]},
     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{min:0,max:4,grid:{color:css("--line")}},y:{grid:{display:false}}}}});
 }
 
