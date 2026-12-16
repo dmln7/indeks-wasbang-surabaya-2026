@@ -284,12 +284,19 @@ function init(){
   const c=R.kelengkapan_rw,tot=nRW,col={Lengkap:"--good",Sebagian:"--warn",Kurang:"--bad"};
   $("cov").innerHTML=`<p class="sub" style="margin-bottom:8px">Target ${m.target_per_rw} responden per RW. Lengkap ≥ ${m.target_per_rw}, sebagian ≥ ${m.target_per_rw/2}, kurang di bawahnya.</p>`+
     ["Lengkap","Sebagian","Kurang"].map(k=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${k}</span><b>${fmt(c.ringkasan[k]||0)} RW</b></div><div class="bar"><i style="width:${(c.ringkasan[k]||0)/tot*100}%;background:var(${col[k]})"></i></div></div>`).join("")+
-    `<div class="scroll" style="max-height:230px"><table><tr><th>Kecamatan</th><th>RW</th><th>Lengkap</th><th>Sebagian</th><th>Kurang</th></tr>`+
-    c.kecamatan.slice().sort((a,b)=>b.kurang/b.rw-a.kurang/a.rw).map(k=>`<tr><td>${esc(k.nama)}</td><td>${k.rw}</td><td>${k.lengkap}</td><td>${k.sebagian}</td><td>${k.kurang}</td></tr>`).join("")+`</table></div>`;
+    `<div class="scroll" style="max-height:230px"><table id="tCov"></table></div>`;
+  sortableTable("tCov",[
+    {k:"nama",l:"Kecamatan",a:"left",v:r=>r.nama},
+    {k:"rw",l:"RW",v:r=>r.rw},{k:"lengkap",l:"Lengkap",v:r=>r.lengkap},
+    {k:"sebagian",l:"Sebagian",v:r=>r.sebagian},{k:"kurang",l:"Kurang",v:r=>r.kurang}],c.kecamatan,["kurang",-1]);
 
-  const tbl=(rows,label)=>`<table><tr><th>${label}</th><th>n</th><th>Rata-rata</th>${DIMS.map(d=>`<th>${SHORT[d]}</th>`).join("")}</tr>`+rows.map(w=>`<tr><td>${esc(w.nama)}</td><td>${fmt(w.n)}</td>${heat(cell(w,"Total"))}${DIMS.map(d=>heat(cell(w,d))).join("")}</tr>`).join("")+`</table>`;
-  $("unsur").innerHTML=tbl(R.unsur,"Unsur");
-  $("demo").innerHTML=tbl(R.gender,"Jenis kelamin")+"<br>"+tbl(R.usia,"Usia");
+  const grpCols=label=>[{k:"nama",l:label,a:"left",v:r=>r.nama},{k:"n",l:"n",v:r=>r.n,f:fmt},
+    {k:"Total",l:"Rata-rata",v:r=>cell(r,"Total"),h:1},...DIMS.map(d=>({k:d,l:SHORT[d],v:r=>cell(r,d),h:1}))];
+  $("unsur").innerHTML='<table id="tUnsur"></table>';
+  $("demo").innerHTML='<table id="tGender"></table><br><table id="tUsia"></table>';
+  sortableTable("tUnsur",grpCols("Unsur"),R.unsur);
+  sortableTable("tGender",grpCols("Jenis kelamin"),R.gender);
+  sortableTable("tUsia",grpCols("Usia"),R.usia);
   R.butir.forEach((b,i)=>b.no=i+1);
   $("bDim").innerHTML+=[...new Set(R.butir.map(b=>b.dimensi))].map(d=>`<option>${esc(d)}</option>`).join("");
   $("bDim").onchange=drawButir; drawButir();
@@ -352,6 +359,23 @@ function drawKec(){
   charts.kec&&charts.kec.destroy();
   charts.kec=new Chart($("cKec"),{type:"bar",data:{labels:rows.map(k=>`${k.nama} (n=${k[d].n})`),datasets:[{data:rows.map(k=>cell(k,d)),backgroundColor:rows.map(k=>tone(cell(k,d))),borderRadius:3}]},
     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{min:0,max:4,grid:{color:css("--line")}},y:{grid:{display:false}}}}});
+}
+
+/* ---------- tabel yang bisa diurutkan (generik) ---------- */
+const TS={};
+function sortableTable(id,cols,rows,def){
+  const el=$(id), st=TS[id]=TS[id]||{key:def?def[0]:null,dir:def?def[1]:1};
+  const draw=()=>{
+    const r=rows.slice();
+    if(st.key){const c=cols.find(c=>c.k===st.key);
+      r.sort((a,b)=>{const x=c.v(a),y=c.v(b);return ((x==null)-(y==null))||(x>y?1:x<y?-1:0)*st.dir})}
+    el.innerHTML="<tr>"+cols.map(c=>`<th class="sortable" data-k="${c.k}"${c.a?` style="text-align:${c.a}"`:""}>${esc(c.l)}${st.key===c.k?(st.dir>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>"+
+      r.map(row=>"<tr>"+cols.map(c=>{const v=c.v(row);
+        return c.h?heat(v):`<td${c.a?` style="text-align:${c.a}"`:""}>${v==null?"–":c.f?c.f(v):typeof v==="string"?esc(v):v}</td>`}).join("")+"</tr>").join("");
+    el.querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;
+      st.dir=st.key===k?-st.dir:(k===cols[0].k?1:-1);st.key=k;draw()});
+  };
+  draw();
 }
 
 /* ---------- hasil butir ---------- */
