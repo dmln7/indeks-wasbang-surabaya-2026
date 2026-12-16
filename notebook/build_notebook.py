@@ -106,13 +106,13 @@ df["durasi_detik"] = (df["Completion time"] - df["Start time"]).dt.total_seconds
 funnel = [("Respons mentah", len(df))]
 
 # (a) Duplikasi Id: salinan identik (Id sama)
-dup_id = df.duplicated(subset=list(df.columns.drop("durasi_detik")), keep="first")
+dup_id = df.duplicated(subset=[c for c in df.columns if c not in ("durasi_detik", "_berkas")], keep="first")  # nama berkas sumber tidak dihitung
 n_dup_id = int(dup_id.sum())
 df = df[~dup_id]
 funnel.append(("Setelah buang salinan identik (Id sama)", len(df)))
 
 # (b) Duplikasi isi: identitas + seluruh jawaban sama persis (selain Id & waktu)
-content_cols = [c for c in df.columns if c not in ("Id", "Start time", "Completion time", "durasi_detik")]
+content_cols = [c for c in df.columns if c not in ("Id", "Start time", "Completion time", "durasi_detik", "_berkas")]
 dup_content = df.duplicated(subset=content_cols, keep="first")
 n_dup_content = int(dup_content.sum())
 df = df[~dup_content]

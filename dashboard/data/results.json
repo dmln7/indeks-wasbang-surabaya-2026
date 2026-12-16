@@ -1,7 +1,7 @@
 {
  "meta": {
   "judul": "Indeks Wawasan Kebangsaan & Kamtibmas Kota Surabaya 2026",
-  "n_bersih": 32486,
+  "n_bersih": 32475,
   "n_mentah": 41310,
   "median_durasi_detik": 530,
   "batas_durasi_detik": 212,
@@ -23,11 +23,11 @@
   },
   {
    "tahap": "Setelah buang duplikasi isi jawaban",
-   "n": 41065
+   "n": 41045
   },
   {
    "tahap": "Setelah buang durasi < 212 detik",
-   "n": 32486
+   "n": 32475
   }
  ],
  "dimensi": {
@@ -35,64 +35,64 @@
    "skor": 3.27,
    "indeks": 75.6,
    "alpha": 0.63,
-   "n": 32486
+   "n": 32475
   },
   "Toleransi": {
    "skor": 3.39,
    "indeks": 79.6,
    "alpha": 0.84,
-   "n": 13041
+   "n": 13033
   },
   "Wawasan Kebangsaan": {
    "skor": 3.47,
    "indeks": 82.2,
    "alpha": 0.89,
-   "n": 32486
+   "n": 32475
   },
   "HAM": {
    "skor": 3.45,
    "indeks": 81.6,
    "alpha": 0.89,
-   "n": 32486
+   "n": 32475
   },
   "Kriminalitas": {
    "skor": 3.32,
    "indeks": 77.3,
    "alpha": 0.82,
-   "n": 32486
+   "n": 32475
   },
   "Kelompok Rentan": {
    "skor": 3.29,
    "indeks": 76.4,
    "alpha": 0.83,
-   "n": 32486
+   "n": 32475
   }
  },
  "komposit": {
   "Normatif": {
    "skor": 3.395,
    "indeks": 79.8,
-   "n": 32486
+   "n": 32475
   },
   "Empiris": {
    "skor": 3.305,
    "indeks": 76.8,
-   "n": 32486
+   "n": 32475
   },
   "Total": {
    "skor": 3.365,
    "indeks": 78.8,
-   "n": 32486
+   "n": 32475
   }
  },
  "wilayah": [
   {
    "nama": "Barat",
-   "n": 6274,
+   "n": 6273,
    "Narkoba": {
     "skor": 3.252,
     "indeks": 75.1,
-    "n": 6274
+    "n": 6273
    },
    "Toleransi": {
     "skor": 3.399,
@@ -102,86 +102,86 @@
    "Wawasan Kebangsaan": {
     "skor": 3.457,
     "indeks": 81.9,
-    "n": 6274
+    "n": 6273
    },
    "HAM": {
     "skor": 3.444,
     "indeks": 81.5,
-    "n": 6274
+    "n": 6273
    },
    "Kriminalitas": {
     "skor": 3.333,
     "indeks": 77.8,
-    "n": 6274
+    "n": 6273
    },
    "Kelompok Rentan": {
     "skor": 3.302,
     "indeks": 76.7,
-    "n": 6274
+    "n": 6273
    },
    "Normatif": {
     "skor": 3.388,
     "indeks": 79.6,
-    "n": 6274
+    "n": 6273
    },
    "Empiris": {
     "skor": 3.317,
     "indeks": 77.2,
-    "n": 6274
+    "n": 6273
    },
    "Total": {
     "skor": 3.364,
     "indeks": 78.8,
-    "n": 6274
+    "n": 6273
    }
   },
   {
    "nama": "Pusat",
-   "n": 4023,
+   "n": 4015,
    "Narkoba": {
     "skor": 3.281,
     "indeks": 76.0,
-    "n": 4023
+    "n": 4015
    },
    "Toleransi": {
-    "skor": 3.406,
-    "indeks": 80.2,
-    "n": 2091
-   },
-   "Wawasan Kebangsaan": {
-    "skor": 3.48,
-    "indeks": 82.7,
-    "n": 4023
-   },
-   "HAM": {
-    "skor": 3.455,
-    "indeks": 81.8,
-    "n": 4023
-   },
-   "Kriminalitas": {
-    "skor": 3.308,
-    "indeks": 76.9,
-    "n": 4023
-   },
-   "Kelompok Rentan": {
-    "skor": 3.3,
-    "indeks": 76.7,
-    "n": 4023
-   },
-   "Normatif": {
     "skor": 3.405,
     "indeks": 80.2,
-    "n": 4023
+    "n": 2083
+   },
+   "Wawasan Kebangsaan": {
+    "skor": 3.479,
+    "indeks": 82.6,
+    "n": 4015
+   },
+   "HAM": {
+    "skor": 3.453,
+    "indeks": 81.8,
+    "n": 4015
+   },
+   "Kriminalitas": {
+    "skor": 3.307,
+    "indeks": 76.9,
+    "n": 4015
+   },
+   "Kelompok Rentan": {
+    "skor": 3.299,
+    "indeks": 76.6,
+    "n": 4015
+   },
+   "Normatif": {
+    "skor": 3.404,
+    "indeks": 80.1,
+    "n": 4015
    },
    "Empiris": {
-    "skor": 3.304,
+    "skor": 3.303,
     "indeks": 76.8,
-    "n": 4023
+    "n": 4015
    },
    "Total": {
-    "skor": 3.372,
-    "indeks": 79.1,
-    "n": 4023
+    "skor": 3.371,
+    "indeks": 79.0,
+    "n": 4015
    }
   },
   {
@@ -235,11 +235,11 @@
   },
   {
    "nama": "Timur",
-   "n": 9216,
+   "n": 9214,
    "Narkoba": {
     "skor": 3.278,
     "indeks": 75.9,
-    "n": 9216
+    "n": 9214
    },
    "Toleransi": {
     "skor": 3.412,
@@ -249,37 +249,37 @@
    "Wawasan Kebangsaan": {
     "skor": 3.484,
     "indeks": 82.8,
-    "n": 9216
+    "n": 9214
    },
    "HAM": {
     "skor": 3.463,
     "indeks": 82.1,
-    "n": 9216
+    "n": 9214
    },
    "Kriminalitas": {
     "skor": 3.325,
     "indeks": 77.5,
-    "n": 9216
+    "n": 9214
    },
    "Kelompok Rentan": {
     "skor": 3.306,
     "indeks": 76.9,
-    "n": 9216
+    "n": 9214
    },
    "Normatif": {
     "skor": 3.409,
     "indeks": 80.3,
-    "n": 9216
+    "n": 9214
    },
    "Empiris": {
     "skor": 3.316,
     "indeks": 77.2,
-    "n": 9216
+    "n": 9214
    },
    "Total": {
     "skor": 3.378,
     "indeks": 79.3,
-    "n": 9216
+    "n": 9214
    }
   },
   {
@@ -1535,11 +1535,11 @@
   },
   {
    "nama": "Tambaksari",
-   "n": 1650,
+   "n": 1648,
    "Narkoba": {
-    "skor": 3.248,
-    "indeks": 74.9,
-    "n": 1650
+    "skor": 3.249,
+    "indeks": 75.0,
+    "n": 1648
    },
    "Toleransi": {
     "skor": 3.34,
@@ -1549,47 +1549,47 @@
    "Wawasan Kebangsaan": {
     "skor": 3.453,
     "indeks": 81.8,
-    "n": 1650
+    "n": 1648
    },
    "HAM": {
-    "skor": 3.419,
+    "skor": 3.418,
     "indeks": 80.6,
-    "n": 1650
+    "n": 1648
    },
    "Kriminalitas": {
     "skor": 3.306,
     "indeks": 76.9,
-    "n": 1650
+    "n": 1648
    },
    "Kelompok Rentan": {
     "skor": 3.304,
     "indeks": 76.8,
-    "n": 1650
+    "n": 1648
    },
    "Normatif": {
     "skor": 3.365,
     "indeks": 78.8,
-    "n": 1650
+    "n": 1648
    },
    "Empiris": {
     "skor": 3.305,
     "indeks": 76.8,
-    "n": 1650
+    "n": 1648
    },
    "Total": {
     "skor": 3.345,
     "indeks": 78.2,
-    "n": 1650
+    "n": 1648
    },
    "wilayah": "Timur"
   },
   {
    "nama": "Tandes",
-   "n": 1202,
+   "n": 1201,
    "Narkoba": {
     "skor": 3.294,
     "indeks": 76.5,
-    "n": 1202
+    "n": 1201
    },
    "Toleransi": {
     "skor": 3.47,
@@ -1599,87 +1599,87 @@
    "Wawasan Kebangsaan": {
     "skor": 3.512,
     "indeks": 83.7,
-    "n": 1202
+    "n": 1201
    },
    "HAM": {
-    "skor": 3.513,
+    "skor": 3.514,
     "indeks": 83.8,
-    "n": 1202
+    "n": 1201
    },
    "Kriminalitas": {
     "skor": 3.371,
     "indeks": 79.0,
-    "n": 1202
+    "n": 1201
    },
    "Kelompok Rentan": {
     "skor": 3.354,
     "indeks": 78.5,
-    "n": 1202
+    "n": 1201
    },
    "Normatif": {
     "skor": 3.447,
     "indeks": 81.6,
-    "n": 1202
+    "n": 1201
    },
    "Empiris": {
     "skor": 3.362,
     "indeks": 78.8,
-    "n": 1202
+    "n": 1201
    },
    "Total": {
     "skor": 3.419,
     "indeks": 80.6,
-    "n": 1202
+    "n": 1201
    },
    "wilayah": "Barat"
   },
   {
    "nama": "Tegalsari",
-   "n": 957,
+   "n": 949,
    "Narkoba": {
-    "skor": 3.302,
+    "skor": 3.3,
     "indeks": 76.7,
-    "n": 957
+    "n": 949
    },
    "Toleransi": {
-    "skor": 3.462,
-    "indeks": 82.1,
-    "n": 639
+    "skor": 3.459,
+    "indeks": 82.0,
+    "n": 631
    },
    "Wawasan Kebangsaan": {
-    "skor": 3.537,
-    "indeks": 84.6,
-    "n": 957
+    "skor": 3.533,
+    "indeks": 84.4,
+    "n": 949
    },
    "HAM": {
-    "skor": 3.499,
-    "indeks": 83.3,
-    "n": 957
+    "skor": 3.495,
+    "indeks": 83.2,
+    "n": 949
    },
    "Kriminalitas": {
-    "skor": 3.351,
-    "indeks": 78.4,
-    "n": 957
+    "skor": 3.347,
+    "indeks": 78.2,
+    "n": 949
    },
    "Kelompok Rentan": {
-    "skor": 3.367,
-    "indeks": 78.9,
-    "n": 957
+    "skor": 3.361,
+    "indeks": 78.7,
+    "n": 949
    },
    "Normatif": {
-    "skor": 3.45,
-    "indeks": 81.7,
-    "n": 957
+    "skor": 3.447,
+    "indeks": 81.6,
+    "n": 949
    },
    "Empiris": {
-    "skor": 3.359,
-    "indeks": 78.6,
-    "n": 957
+    "skor": 3.354,
+    "indeks": 78.5,
+    "n": 949
    },
    "Total": {
-    "skor": 3.42,
-    "indeks": 80.7,
-    "n": 957
+    "skor": 3.416,
+    "indeks": 80.5,
+    "n": 949
    },
    "wilayah": "Pusat"
   },
@@ -7629,11 +7629,11 @@
   },
   {
    "nama": "Dukuh Setro",
-   "n": 154,
+   "n": 153,
    "Narkoba": {
-    "skor": 3.305,
+    "skor": 3.304,
     "indeks": 76.8,
-    "n": 154
+    "n": 153
    },
    "Toleransi": {
     "skor": 3.889,
@@ -7641,39 +7641,39 @@
     "n": 1
    },
    "Wawasan Kebangsaan": {
-    "skor": 3.51,
-    "indeks": 83.7,
-    "n": 154
+    "skor": 3.507,
+    "indeks": 83.6,
+    "n": 153
    },
    "HAM": {
-    "skor": 3.446,
-    "indeks": 81.5,
-    "n": 154
+    "skor": 3.442,
+    "indeks": 81.4,
+    "n": 153
    },
    "Kriminalitas": {
-    "skor": 3.29,
-    "indeks": 76.3,
-    "n": 154
+    "skor": 3.285,
+    "indeks": 76.2,
+    "n": 153
    },
    "Kelompok Rentan": {
-    "skor": 3.252,
-    "indeks": 75.1,
-    "n": 154
+    "skor": 3.247,
+    "indeks": 74.9,
+    "n": 153
    },
    "Normatif": {
-    "skor": 3.538,
-    "indeks": 84.6,
-    "n": 154
+    "skor": 3.535,
+    "indeks": 84.5,
+    "n": 153
    },
    "Empiris": {
-    "skor": 3.271,
-    "indeks": 75.7,
-    "n": 154
+    "skor": 3.266,
+    "indeks": 75.5,
+    "n": 153
    },
    "Total": {
-    "skor": 3.449,
-    "indeks": 81.6,
-    "n": 154
+    "skor": 3.446,
+    "indeks": 81.5,
+    "n": 153
    },
    "kecamatan": "Tambaksari"
   },
@@ -7979,11 +7979,11 @@
   },
   {
    "nama": "Tambaksari",
-   "n": 118,
+   "n": 117,
    "Narkoba": {
-    "skor": 3.212,
-    "indeks": 73.7,
-    "n": 118
+    "skor": 3.217,
+    "indeks": 73.9,
+    "n": 117
    },
    "Toleransi": {
     "skor": 3.089,
@@ -7991,49 +7991,49 @@
     "n": 5
    },
    "Wawasan Kebangsaan": {
-    "skor": 3.371,
-    "indeks": 79.0,
-    "n": 118
+    "skor": 3.374,
+    "indeks": 79.1,
+    "n": 117
    },
    "HAM": {
-    "skor": 3.343,
-    "indeks": 78.1,
-    "n": 118
+    "skor": 3.346,
+    "indeks": 78.2,
+    "n": 117
    },
    "Kriminalitas": {
-    "skor": 3.251,
-    "indeks": 75.0,
-    "n": 118
+    "skor": 3.252,
+    "indeks": 75.1,
+    "n": 117
    },
    "Kelompok Rentan": {
-    "skor": 3.191,
-    "indeks": 73.0,
-    "n": 118
+    "skor": 3.192,
+    "indeks": 73.1,
+    "n": 117
    },
    "Normatif": {
-    "skor": 3.254,
-    "indeks": 75.1,
-    "n": 118
+    "skor": 3.256,
+    "indeks": 75.2,
+    "n": 117
    },
    "Empiris": {
-    "skor": 3.221,
-    "indeks": 74.0,
-    "n": 118
+    "skor": 3.222,
+    "indeks": 74.1,
+    "n": 117
    },
    "Total": {
-    "skor": 3.243,
+    "skor": 3.245,
     "indeks": 74.8,
-    "n": 118
+    "n": 117
    },
    "kecamatan": "Tambaksari"
   },
   {
    "nama": "Balongsari",
-   "n": 230,
+   "n": 229,
    "Narkoba": {
-    "skor": 3.352,
-    "indeks": 78.4,
-    "n": 230
+    "skor": 3.355,
+    "indeks": 78.5,
+    "n": 229
    },
    "Toleransi": {
     "skor": 3.354,
@@ -8041,39 +8041,39 @@
     "n": 21
    },
    "Wawasan Kebangsaan": {
-    "skor": 3.632,
-    "indeks": 87.7,
-    "n": 230
+    "skor": 3.635,
+    "indeks": 87.8,
+    "n": 229
    },
    "HAM": {
-    "skor": 3.616,
-    "indeks": 87.2,
-    "n": 230
+    "skor": 3.619,
+    "indeks": 87.3,
+    "n": 229
    },
    "Kriminalitas": {
-    "skor": 3.449,
-    "indeks": 81.6,
-    "n": 230
+    "skor": 3.45,
+    "indeks": 81.7,
+    "n": 229
    },
    "Kelompok Rentan": {
-    "skor": 3.464,
-    "indeks": 82.1,
-    "n": 230
+    "skor": 3.466,
+    "indeks": 82.2,
+    "n": 229
    },
    "Normatif": {
-    "skor": 3.488,
-    "indeks": 82.9,
-    "n": 230
+    "skor": 3.491,
+    "indeks": 83.0,
+    "n": 229
    },
    "Empiris": {
-    "skor": 3.457,
+    "skor": 3.458,
     "indeks": 81.9,
-    "n": 230
+    "n": 229
    },
    "Total": {
-    "skor": 3.478,
-    "indeks": 82.6,
-    "n": 230
+    "skor": 3.48,
+    "indeks": 82.7,
+    "n": 229
    },
    "kecamatan": "Tandes"
   },
@@ -8479,51 +8479,51 @@
   },
   {
    "nama": "Tegalsari",
-   "n": 205,
+   "n": 197,
    "Narkoba": {
     "skor": 3.481,
     "indeks": 82.7,
-    "n": 205
+    "n": 197
    },
    "Toleransi": {
-    "skor": 3.662,
+    "skor": 3.661,
     "indeks": 88.7,
-    "n": 151
+    "n": 143
    },
    "Wawasan Kebangsaan": {
-    "skor": 3.86,
-    "indeks": 95.3,
-    "n": 205
+    "skor": 3.854,
+    "indeks": 95.1,
+    "n": 197
    },
    "HAM": {
-    "skor": 3.845,
-    "indeks": 94.8,
-    "n": 205
+    "skor": 3.838,
+    "indeks": 94.6,
+    "n": 197
    },
    "Kriminalitas": {
-    "skor": 3.713,
-    "indeks": 90.4,
-    "n": 205
+    "skor": 3.705,
+    "indeks": 90.2,
+    "n": 197
    },
    "Kelompok Rentan": {
-    "skor": 3.785,
-    "indeks": 92.8,
-    "n": 205
+    "skor": 3.777,
+    "indeks": 92.6,
+    "n": 197
    },
    "Normatif": {
-    "skor": 3.712,
-    "indeks": 90.4,
-    "n": 205
+    "skor": 3.708,
+    "indeks": 90.3,
+    "n": 197
    },
    "Empiris": {
-    "skor": 3.749,
-    "indeks": 91.6,
-    "n": 205
+    "skor": 3.741,
+    "indeks": 91.4,
+    "n": 197
    },
    "Total": {
-    "skor": 3.724,
-    "indeks": 90.8,
-    "n": 205
+    "skor": 3.719,
+    "indeks": 90.6,
+    "n": 197
    },
    "kecamatan": "Tegalsari"
   },
@@ -9629,207 +9629,207 @@
   },
   {
    "nama": "Pemuda/Pemudi RT",
-   "n": 2423,
+   "n": 2420,
    "Narkoba": {
-    "skor": 3.289,
+    "skor": 3.288,
     "indeks": 76.3,
-    "n": 2423
+    "n": 2420
    },
    "Toleransi": {
     "skor": 3.462,
     "indeks": 82.1,
-    "n": 1344
+    "n": 1341
    },
    "Wawasan Kebangsaan": {
-    "skor": 3.529,
+    "skor": 3.528,
     "indeks": 84.3,
-    "n": 2423
+    "n": 2420
    },
    "HAM": {
     "skor": 3.535,
     "indeks": 84.5,
-    "n": 2423
+    "n": 2420
    },
    "Kriminalitas": {
-    "skor": 3.413,
+    "skor": 3.412,
     "indeks": 80.4,
-    "n": 2423
+    "n": 2420
    },
    "Kelompok Rentan": {
     "skor": 3.409,
     "indeks": 80.3,
-    "n": 2423
+    "n": 2420
    },
    "Normatif": {
-    "skor": 3.454,
+    "skor": 3.453,
     "indeks": 81.8,
-    "n": 2423
+    "n": 2420
    },
    "Empiris": {
-    "skor": 3.411,
-    "indeks": 80.4,
-    "n": 2423
+    "skor": 3.41,
+    "indeks": 80.3,
+    "n": 2420
    },
    "Total": {
-    "skor": 3.44,
+    "skor": 3.439,
     "indeks": 81.3,
-    "n": 2423
+    "n": 2420
    }
   },
   {
    "nama": "Pemuda/Pemudi RW",
-   "n": 2197,
+   "n": 2194,
    "Narkoba": {
-    "skor": 3.314,
+    "skor": 3.313,
     "indeks": 77.1,
-    "n": 2197
+    "n": 2194
    },
    "Toleransi": {
-    "skor": 3.481,
+    "skor": 3.48,
     "indeks": 82.7,
-    "n": 1372
+    "n": 1369
    },
    "Wawasan Kebangsaan": {
     "skor": 3.55,
     "indeks": 85.0,
-    "n": 2197
+    "n": 2194
    },
    "HAM": {
     "skor": 3.556,
     "indeks": 85.2,
-    "n": 2197
+    "n": 2194
    },
    "Kriminalitas": {
-    "skor": 3.433,
+    "skor": 3.432,
     "indeks": 81.1,
-    "n": 2197
+    "n": 2194
    },
    "Kelompok Rentan": {
     "skor": 3.444,
     "indeks": 81.5,
-    "n": 2197
+    "n": 2194
    },
    "Normatif": {
     "skor": 3.475,
     "indeks": 82.5,
-    "n": 2197
+    "n": 2194
    },
    "Empiris": {
     "skor": 3.438,
     "indeks": 81.3,
-    "n": 2197
+    "n": 2194
    },
    "Total": {
-    "skor": 3.463,
+    "skor": 3.462,
     "indeks": 82.1,
-    "n": 2197
+    "n": 2194
    }
   },
   {
    "nama": "Pengurus PKK/Pendamping RT",
-   "n": 3907,
+   "n": 3906,
    "Narkoba": {
     "skor": 3.251,
     "indeks": 75.0,
-    "n": 3907
+    "n": 3906
    },
    "Toleransi": {
     "skor": 3.355,
     "indeks": 78.5,
-    "n": 1559
+    "n": 1558
    },
    "Wawasan Kebangsaan": {
     "skor": 3.419,
     "indeks": 80.6,
-    "n": 3907
+    "n": 3906
    },
    "HAM": {
     "skor": 3.401,
     "indeks": 80.0,
-    "n": 3907
+    "n": 3906
    },
    "Kriminalitas": {
     "skor": 3.285,
     "indeks": 76.2,
-    "n": 3907
+    "n": 3906
    },
    "Kelompok Rentan": {
     "skor": 3.247,
     "indeks": 74.9,
-    "n": 3907
+    "n": 3906
    },
    "Normatif": {
     "skor": 3.357,
     "indeks": 78.5,
-    "n": 3907
+    "n": 3906
    },
    "Empiris": {
     "skor": 3.266,
     "indeks": 75.5,
-    "n": 3907
+    "n": 3906
    },
    "Total": {
     "skor": 3.326,
     "indeks": 77.5,
-    "n": 3907
+    "n": 3906
    }
   },
   {
    "nama": "Pengurus PKK/Pendamping RW",
-   "n": 2017,
+   "n": 2016,
    "Narkoba": {
     "skor": 3.282,
     "indeks": 76.1,
-    "n": 2017
+    "n": 2016
    },
    "Toleransi": {
     "skor": 3.419,
     "indeks": 80.6,
-    "n": 999
+    "n": 998
    },
    "Wawasan Kebangsaan": {
     "skor": 3.504,
     "indeks": 83.5,
-    "n": 2017
+    "n": 2016
    },
    "HAM": {
     "skor": 3.48,
     "indeks": 82.7,
-    "n": 2017
+    "n": 2016
    },
    "Kriminalitas": {
     "skor": 3.344,
     "indeks": 78.1,
-    "n": 2017
+    "n": 2016
    },
    "Kelompok Rentan": {
     "skor": 3.343,
     "indeks": 78.1,
-    "n": 2017
+    "n": 2016
    },
    "Normatif": {
     "skor": 3.421,
     "indeks": 80.7,
-    "n": 2017
+    "n": 2016
    },
    "Empiris": {
     "skor": 3.343,
     "indeks": 78.1,
-    "n": 2017
+    "n": 2016
    },
    "Total": {
     "skor": 3.395,
     "indeks": 79.8,
-    "n": 2017
+    "n": 2016
    }
   },
   {
    "nama": "Pengurus RT",
-   "n": 8292,
+   "n": 8289,
    "Narkoba": {
     "skor": 3.289,
     "indeks": 76.3,
-    "n": 8292
+    "n": 8289
    },
    "Toleransi": {
     "skor": 3.394,
@@ -9839,37 +9839,37 @@
    "Wawasan Kebangsaan": {
     "skor": 3.499,
     "indeks": 83.3,
-    "n": 8292
+    "n": 8289
    },
    "HAM": {
     "skor": 3.453,
     "indeks": 81.8,
-    "n": 8292
+    "n": 8289
    },
    "Kriminalitas": {
     "skor": 3.314,
     "indeks": 77.1,
-    "n": 8292
+    "n": 8289
    },
    "Kelompok Rentan": {
     "skor": 3.289,
     "indeks": 76.3,
-    "n": 8292
+    "n": 8289
    },
    "Normatif": {
     "skor": 3.409,
     "indeks": 80.3,
-    "n": 8292
+    "n": 8289
    },
    "Empiris": {
     "skor": 3.301,
     "indeks": 76.7,
-    "n": 8292
+    "n": 8289
    },
    "Total": {
     "skor": 3.373,
     "indeks": 79.1,
-    "n": 8292
+    "n": 8289
    }
   },
   {
@@ -9974,160 +9974,160 @@
  "gender": [
   {
    "nama": "Laki-laki",
-   "n": 14874,
+   "n": 14868,
    "Narkoba": {
     "skor": 3.29,
     "indeks": 76.3,
-    "n": 14874
+    "n": 14868
    },
    "Toleransi": {
     "skor": 3.422,
     "indeks": 80.7,
-    "n": 5722
+    "n": 5718
    },
    "Wawasan Kebangsaan": {
     "skor": 3.525,
     "indeks": 84.2,
-    "n": 14874
+    "n": 14868
    },
    "HAM": {
-    "skor": 3.492,
-    "indeks": 83.1,
-    "n": 14874
+    "skor": 3.491,
+    "indeks": 83.0,
+    "n": 14868
    },
    "Kriminalitas": {
     "skor": 3.361,
     "indeks": 78.7,
-    "n": 14874
+    "n": 14868
    },
    "Kelompok Rentan": {
     "skor": 3.342,
     "indeks": 78.1,
-    "n": 14874
+    "n": 14868
    },
    "Normatif": {
     "skor": 3.432,
     "indeks": 81.1,
-    "n": 14874
+    "n": 14868
    },
    "Empiris": {
     "skor": 3.352,
     "indeks": 78.4,
-    "n": 14874
+    "n": 14868
    },
    "Total": {
     "skor": 3.405,
     "indeks": 80.2,
-    "n": 14874
+    "n": 14868
    }
   },
   {
    "nama": "Perempuan",
-   "n": 17612,
+   "n": 17607,
    "Narkoba": {
     "skor": 3.252,
     "indeks": 75.1,
-    "n": 17612
+    "n": 17607
    },
    "Toleransi": {
-    "skor": 3.364,
+    "skor": 3.363,
     "indeks": 78.8,
-    "n": 7319
+    "n": 7315
    },
    "Wawasan Kebangsaan": {
     "skor": 3.417,
     "indeks": 80.6,
-    "n": 17612
+    "n": 17607
    },
    "HAM": {
     "skor": 3.41,
     "indeks": 80.3,
-    "n": 17612
+    "n": 17607
    },
    "Kriminalitas": {
     "skor": 3.285,
     "indeks": 76.2,
-    "n": 17612
+    "n": 17607
    },
    "Kelompok Rentan": {
     "skor": 3.252,
     "indeks": 75.1,
-    "n": 17612
+    "n": 17607
    },
    "Normatif": {
     "skor": 3.361,
     "indeks": 78.7,
-    "n": 17612
+    "n": 17607
    },
    "Empiris": {
     "skor": 3.268,
     "indeks": 75.6,
-    "n": 17612
+    "n": 17607
    },
    "Total": {
     "skor": 3.33,
     "indeks": 77.7,
-    "n": 17612
+    "n": 17607
    }
   }
  ],
  "usia": [
   {
    "nama": "31–44",
-   "n": 8078,
+   "n": 8076,
    "Narkoba": {
     "skor": 3.271,
     "indeks": 75.7,
-    "n": 8078
+    "n": 8076
    },
    "Toleransi": {
     "skor": 3.394,
     "indeks": 79.8,
-    "n": 3513
+    "n": 3512
    },
    "Wawasan Kebangsaan": {
-    "skor": 3.435,
-    "indeks": 81.2,
-    "n": 8078
+    "skor": 3.434,
+    "indeks": 81.1,
+    "n": 8076
    },
    "HAM": {
     "skor": 3.435,
     "indeks": 81.2,
-    "n": 8078
+    "n": 8076
    },
    "Kriminalitas": {
     "skor": 3.315,
     "indeks": 77.2,
-    "n": 8078
+    "n": 8076
    },
    "Kelompok Rentan": {
     "skor": 3.287,
     "indeks": 76.2,
-    "n": 8078
+    "n": 8076
    },
    "Normatif": {
     "skor": 3.384,
     "indeks": 79.5,
-    "n": 8078
+    "n": 8076
    },
    "Empiris": {
     "skor": 3.301,
     "indeks": 76.7,
-    "n": 8078
+    "n": 8076
    },
    "Total": {
     "skor": 3.356,
     "indeks": 78.5,
-    "n": 8078
+    "n": 8076
    }
   },
   {
    "nama": "45–59",
-   "n": 14155,
+   "n": 14154,
    "Narkoba": {
     "skor": 3.275,
     "indeks": 75.8,
-    "n": 14155
+    "n": 14154
    },
    "Toleransi": {
     "skor": 3.367,
@@ -10137,135 +10137,135 @@
    "Wawasan Kebangsaan": {
     "skor": 3.475,
     "indeks": 82.5,
-    "n": 14155
+    "n": 14154
    },
    "HAM": {
     "skor": 3.438,
     "indeks": 81.3,
-    "n": 14155
+    "n": 14154
    },
    "Kriminalitas": {
     "skor": 3.303,
     "indeks": 76.8,
-    "n": 14155
+    "n": 14154
    },
    "Kelompok Rentan": {
     "skor": 3.274,
     "indeks": 75.8,
-    "n": 14155
+    "n": 14154
    },
    "Normatif": {
     "skor": 3.389,
     "indeks": 79.6,
-    "n": 14155
+    "n": 14154
    },
    "Empiris": {
     "skor": 3.288,
     "indeks": 76.3,
-    "n": 14155
+    "n": 14154
    },
    "Total": {
     "skor": 3.355,
     "indeks": 78.5,
-    "n": 14155
+    "n": 14154
    }
   },
   {
    "nama": "60+",
-   "n": 4129,
+   "n": 4127,
    "Narkoba": {
     "skor": 3.236,
     "indeks": 74.5,
-    "n": 4129
+    "n": 4127
    },
    "Toleransi": {
     "skor": 3.353,
     "indeks": 78.4,
-    "n": 1151
+    "n": 1150
    },
    "Wawasan Kebangsaan": {
     "skor": 3.47,
     "indeks": 82.3,
-    "n": 4129
+    "n": 4127
    },
    "HAM": {
-    "skor": 3.421,
+    "skor": 3.42,
     "indeks": 80.7,
-    "n": 4129
+    "n": 4127
    },
    "Kriminalitas": {
     "skor": 3.3,
     "indeks": 76.7,
-    "n": 4129
+    "n": 4127
    },
    "Kelompok Rentan": {
     "skor": 3.256,
     "indeks": 75.2,
-    "n": 4129
+    "n": 4127
    },
    "Normatif": {
     "skor": 3.37,
     "indeks": 79.0,
-    "n": 4129
+    "n": 4127
    },
    "Empiris": {
     "skor": 3.278,
     "indeks": 75.9,
-    "n": 4129
+    "n": 4127
    },
    "Total": {
     "skor": 3.339,
     "indeks": 78.0,
-    "n": 4129
+    "n": 4127
    }
   },
   {
    "nama": "≤30",
-   "n": 6124,
+   "n": 6118,
    "Narkoba": {
     "skor": 3.274,
     "indeks": 75.8,
-    "n": 6124
+    "n": 6118
    },
    "Toleransi": {
-    "skor": 3.428,
+    "skor": 3.427,
     "indeks": 80.9,
-    "n": 3515
+    "n": 3509
    },
    "Wawasan Kebangsaan": {
     "skor": 3.487,
     "indeks": 82.9,
-    "n": 6124
+    "n": 6118
    },
    "HAM": {
-    "skor": 3.504,
-    "indeks": 83.5,
-    "n": 6124
+    "skor": 3.503,
+    "indeks": 83.4,
+    "n": 6118
    },
    "Kriminalitas": {
-    "skor": 3.381,
-    "indeks": 79.4,
-    "n": 6124
+    "skor": 3.38,
+    "indeks": 79.3,
+    "n": 6118
    },
    "Kelompok Rentan": {
-    "skor": 3.373,
+    "skor": 3.372,
     "indeks": 79.1,
-    "n": 6124
+    "n": 6118
    },
    "Normatif": {
     "skor": 3.423,
     "indeks": 80.8,
-    "n": 6124
+    "n": 6118
    },
    "Empiris": {
-    "skor": 3.377,
+    "skor": 3.376,
     "indeks": 79.2,
-    "n": 6124
+    "n": 6118
    },
    "Total": {
-    "skor": 3.408,
-    "indeks": 80.3,
-    "n": 6124
+    "skor": 3.407,
+    "indeks": 80.2,
+    "n": 6118
    }
   }
  ],
