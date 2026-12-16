@@ -64,6 +64,7 @@
   th:first-child,td:first-child{text-align:left} th{color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--card)}
   th.sortable{cursor:pointer} th.sortable:hover{color:var(--ink)}
   .scroll{overflow:auto}
+  #tKel th:nth-child(2){text-align:left}
   .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
   .controls label{font-size:13px;color:var(--mute)}
   select,input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit}
@@ -74,6 +75,14 @@
   .wlabel:before{display:none}
   .box{max-height:calc(100vh - 300px);min-height:300px;overflow:auto}
   .pill{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px}
+  .dl{position:relative;margin-left:auto}
+  .dl>button{appearance:none;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .dl>button:hover{background:var(--accent2)}
+  .dl .menu{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px;z-index:60}
+  .dl .menu[hidden]{display:none}
+  .dl .menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:6px;font:inherit;cursor:pointer}
+  .dl .menu button:hover{background:var(--bg)}
+  .dl .menu small{display:block;color:var(--mute);font-size:11.5px}
   footer{max-width:1240px;margin:0 auto 30px;padding:0 16px;color:var(--mute);font-size:12.5px}
 </style>
 </head>
@@ -155,6 +164,13 @@
     <div class="controls">
       <label>Cari <input id="q" placeholder="kelurahan / kecamatan"></label>
       <span class="sub" style="font-size:12.5px">Klik judul kolom untuk mengurutkan. n kecil = hati-hati menafsirkan.</span>
+      <div class="dl" id="dl">
+        <button id="dlBtn" aria-haspopup="true" aria-expanded="false">Unduh ▾</button>
+        <div class="menu" id="dlMenu" hidden>
+          <button data-fmt="csv">CSV (.csv)<small>Teks, bisa dibuka di Excel</small></button>
+          <button data-fmt="xlsx">Excel (.xlsx)<small>Lembar kerja Excel</small></button>
+        </div>
+      </div>
     </div>
     <div class="scroll" style="max-height:calc(100vh - 290px);min-height:320px"><table id="tKel"></table></div>
   </div>
@@ -179,6 +195,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 const DIMS=["Narkoba","Toleransi","Wawasan Kebangsaan","HAM","Kriminalitas","Kelompok Rentan"];
 const SHORT={"Narkoba":"Narkoba","Toleransi":"Toleransi","Wawasan Kebangsaan":"Wawasan","HAM":"HAM","Kriminalitas":"Krimin.","Kelompok Rentan":"Rentan"};
@@ -333,17 +350,48 @@ function drawKec(){
 }
 
 /* ---------- kelurahan ---------- */
-let sortKey="Total",sortDir=-1;
+let sortKey="Total",sortDir=-1,kelRows=[];
 function drawKel(){
   const q=$("q").value.toLowerCase();
   const rows=R.kelurahan.filter(k=>!q||k.nama.toLowerCase().includes(q)||k.kecamatan.toLowerCase().includes(q));
   const val=k=>sortKey==="nama"?k.nama:sortKey==="kecamatan"?k.kecamatan:sortKey==="n"?k.n:cell(k,sortKey);
+  kelRows=rows;
   rows.sort((a,b)=>{const x=val(a),y=val(b);return (x==null)-(y==null)||(x>y?1:x<y?-1:0)*sortDir});
   const th=(k,l)=>`<th class="sortable" data-k="${k}">${l}${sortKey===k?(sortDir>0?" ▲":" ▼"):""}</th>`;
   $("tKel").innerHTML=`<tr>${th("nama","Kelurahan")}${th("kecamatan","Kecamatan")}${th("n","n")}${th("Total","Rata-rata")}${DIMS.map(d=>th(d,SHORT[d])).join("")}</tr>`+
     rows.map(k=>`<tr><td>${esc(k.nama)}</td><td style="text-align:left">${esc(k.kecamatan)}</td><td>${fmt(k.n)}</td>${heat(cell(k,"Total"))}${DIMS.map(d=>heat(cell(k,d))).join("")}</tr>`).join("");
   $("tKel").querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;sortDir=sortKey===k?-sortDir:(k==="nama"||k==="kecamatan"?1:-1);sortKey=k;drawKel()});
 }
+
+/* ---------- unduh data kelurahan ---------- */
+function kelExportRows(){
+  const wil={};R.kecamatan.forEach(k=>wil[k.nama]=k.wilayah);
+  const r2=v=>v==null?null:Math.round(v*100)/100;
+  return kelRows.map(k=>({"Wilayah":wil[k.kecamatan]||"","Kecamatan":k.kecamatan,"Kelurahan":k.nama,"Jumlah responden":k.n,"Rata-rata":r2(cell(k,"Total")),...Object.fromEntries(DIMS.map(d=>[d,r2(cell(k,d))]))}));
+}
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function exportKel(fmtName){
+  const rows=kelExportRows(); if(!rows.length)return;
+  const cols=Object.keys(rows[0]);
+  if(fmtName==="csv"){
+    const q=v=>v==null?"":/[",\n;]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+    const csv="\uFEFF"+[cols.map(q).join(","),...rows.map(r=>cols.map(c=>q(r[c])).join(","))].join("\r\n");
+    download(new Blob([csv],{type:"text/csv;charset=utf-8"}),"indeks-kelurahan-2026.csv");
+  }else{
+    if(typeof XLSX==="undefined"){alert("Pustaka Excel gagal dimuat. Periksa koneksi internet lalu coba lagi.");return}
+    const ws=XLSX.utils.json_to_sheet(rows,{header:cols});
+    ws["!cols"]=cols.map((c,i)=>({wch:i<3?Math.max(c.length,20):Math.max(c.length,12)}));
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Kelurahan");
+    XLSX.writeFile(wb,"indeks-kelurahan-2026.xlsx");
+  }
+}
+(function(){
+  const btn=document.getElementById("dlBtn"),menu=document.getElementById("dlMenu");
+  const close=()=>{menu.hidden=true;btn.setAttribute("aria-expanded","false")};
+  btn.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;btn.setAttribute("aria-expanded",String(!menu.hidden))};
+  menu.querySelectorAll("button").forEach(b=>b.onclick=()=>{exportKel(b.dataset.fmt);close()});
+  document.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();
 </script>
 </body>
 </html>
