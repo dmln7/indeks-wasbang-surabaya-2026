@@ -10559,7 +10559,7 @@
   },
   {
    "dimensi": "Narkoba",
-   "butir": "Dalam satu tahun terakhir, saya pernah melaporkan atau membantu seseorang di sekitar saya ",
+   "butir": "Dalam satu tahun terakhir, saya pernah melaporkan atau membantu seseorang di sekitar saya yang mengalami masalah narkoba",
    "dibalik": false,
    "skor": 1.28
   },
@@ -10577,13 +10577,13 @@
   },
   {
    "dimensi": "Toleransi",
-   "butir": "Saya merasa tidak nyaman jika harus bergaul dengan orang yang berbeda suku atau agama deng",
+   "butir": "Saya merasa tidak nyaman jika harus bergaul dengan orang yang berbeda suku atau agama dengan saya",
    "dibalik": true,
    "skor": 3.26
   },
   {
    "dimensi": "Toleransi",
-   "butir": "Saya bersedia berpartisipasi dalam kegiatan sosial bersama warga yang berbeda agama dan su",
+   "butir": "Saya bersedia berpartisipasi dalam kegiatan sosial bersama warga yang berbeda agama dan suku",
    "dibalik": false,
    "skor": 3.47
   },
@@ -10607,13 +10607,13 @@
   },
   {
    "dimensi": "Toleransi",
-   "butir": "Saya merasa wajar jika kelompok yang berbeda keyakinan dengan saya dibatasi aktivitasnya d",
+   "butir": "Saya merasa wajar jika kelompok yang berbeda keyakinan dengan saya dibatasi aktivitasnya di lingkungan saya",
    "dibalik": true,
    "skor": 2.93
   },
   {
    "dimensi": "Toleransi",
-   "butir": "Saya ikut serta dalam kegiatan yang mempromosikan toleransi, baik secara langsung dalam ma",
+   "butir": "Saya ikut serta dalam kegiatan yang mempromosikan toleransi, baik secara langsung dalam masyarakat atau melalui media sosial",
    "dibalik": false,
    "skor": 3.4
   },
@@ -10667,7 +10667,7 @@
   },
   {
    "dimensi": "Wawasan Kebangsaan",
-   "butir": "Saya bersedia bekerja sama dengan siapapun demi kepentingan bersama tanpa memandang latar ",
+   "butir": "Saya bersedia bekerja sama dengan siapapun demi kepentingan bersama tanpa memandang latar belakang",
    "dibalik": false,
    "skor": 3.49
   },
@@ -10685,7 +10685,7 @@
   },
   {
    "dimensi": "Wawasan Kebangsaan",
-   "butir": "Saya percaya bahwa UUD 1945 adalah landasan hukum yang harus dijunjung tinggi oleh seluruh",
+   "butir": "Saya percaya bahwa UUD 1945 adalah landasan hukum yang harus dijunjung tinggi oleh seluruh warga negara",
    "dibalik": false,
    "skor": 3.58
   },
@@ -10703,13 +10703,13 @@
   },
   {
    "dimensi": "HAM",
-   "butir": "Setiap orang berhak menyampaikan pendapatnya secara bebas, selama tidak melanggar hak oran",
+   "butir": "Setiap orang berhak menyampaikan pendapatnya secara bebas, selama tidak melanggar hak orang lain",
    "dibalik": false,
    "skor": 3.54
   },
   {
    "dimensi": "HAM",
-   "butir": "Saya percaya bahwa setiap orang harus mendapat perlindungan hukum yang sama tanpa perbedaa",
+   "butir": "Saya percaya bahwa setiap orang harus mendapat perlindungan hukum yang sama tanpa perbedaan apapun",
    "dibalik": false,
    "skor": 3.59
   },
@@ -10799,25 +10799,25 @@
   },
   {
    "dimensi": "Kriminalitas",
-   "butir": "Dalam satu tahun terakhir, saya mengalami tindak kejahatan atau kriminalitas di lingkungan",
+   "butir": "Dalam satu tahun terakhir, saya mengalami tindak kejahatan atau kriminalitas di lingkungan tempat tinggal saya",
    "dibalik": true,
    "skor": 3.64
   },
   {
    "dimensi": "Kriminalitas",
-   "butir": "Dalam satu tahun terakhir, pencurian dan perampokan terjadi di lingkungan tempat tinggal s",
+   "butir": "Dalam satu tahun terakhir, pencurian dan perampokan terjadi di lingkungan tempat tinggal saya",
    "dibalik": true,
    "skor": 3.46
   },
   {
    "dimensi": "Kelompok Rentan",
-   "butir": "Kelompok rentan mudah mengakses layanan pengaduan jika mengalami kekerasan atau diskrimina",
+   "butir": "Kelompok rentan mudah mengakses layanan pengaduan jika mengalami kekerasan atau diskriminasi",
    "dibalik": false,
    "skor": 3.24
   },
   {
    "dimensi": "Kelompok Rentan",
-   "butir": "Di lingkungan saya, bila terjadi kasus kekerasan atau diskriminasi terhadap kelompok renta",
+   "butir": "Di lingkungan saya, bila terjadi kasus kekerasan atau diskriminasi terhadap kelompok rentan di sekitar saya, maka tetangga/RT/RW aktif membantu",
    "dibalik": false,
    "skor": 3.4
   },
@@ -10835,7 +10835,7 @@
   },
   {
    "dimensi": "Kelompok Rentan",
-   "butir": "Saya merasa tidak perlu ikut campur jika melihat kelompok rentan diperlakukan tidak adil d",
+   "butir": "Saya merasa tidak perlu ikut campur jika melihat kelompok rentan diperlakukan tidak adil di lingkungan saya",
    "dibalik": true,
    "skor": 3.16
   },

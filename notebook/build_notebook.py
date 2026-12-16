@@ -94,7 +94,7 @@ AGREE = {"Sangat Tidak Setuju": 1, "Tidak Setuju": 2, "Setuju": 3, "Sangat Setuj
 FREQ = {"Tidak Pernah": 1, "Pernah": 2, "Jarang": 2, "Sering": 3, "Selalu": 4}
 SCALE = {**AGREE, **FREQ}
 
-item_rows = [(d, c.strip()[:90], c in REVERSE) for d, cs in DIMS.items() for c in cs]
+item_rows = [(d, c.strip(), c in REVERSE) for d, cs in DIMS.items() for c in cs]
 pd.DataFrame(item_rows, columns=["Dimensi", "Butir", "Dibalik?"])
 """))
 

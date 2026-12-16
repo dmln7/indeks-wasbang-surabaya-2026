@@ -162,7 +162,7 @@
 <section class="panel" id="p-kelurahan" hidden>
   <div class="card">
     <div class="controls">
-      <label>Cari <input id="q" placeholder="kelurahan / kecamatan"></label>
+      <label>Cari <input id="q" placeholder="kecamatan / kelurahan"></label>
       <span class="sub" style="font-size:12.5px">Klik judul kolom untuk mengurutkan. n kecil = hati-hati menafsirkan.</span>
       <div class="dl" id="dl">
         <button id="dlBtn" aria-haspopup="true" aria-expanded="false">Unduh ▾</button>
@@ -186,7 +186,11 @@
     <div class="card"><h2>Menurut unsur masyarakat</h2><div class="scroll" id="unsur"></div></div>
     <div class="card"><h2>Jenis kelamin & usia</h2><div class="scroll" id="demo"></div></div>
   </div>
-  <div class="card" style="margin-top:14px"><h2>10 butir dengan skor terendah</h2><div class="scroll" id="butir"></div></div>
+  <div class="card" style="margin-top:14px">
+    <h2>Hasil butir kuesioner<span class="hint">skor rata-rata skala 0–4, butir negatif sudah dibalik · klik judul kolom untuk mengurutkan</span></h2>
+    <div class="controls"><label>Dimensi <select id="bDim"><option value="">Semua</option></select></label><span class="sub" id="bCount" style="font-size:12.5px"></span></div>
+    <div class="scroll" style="max-height:calc(100vh - 330px);min-height:320px"><table id="tButir"></table></div>
+  </div>
 </section>
 
 </main>
@@ -286,8 +290,9 @@ function init(){
   const tbl=(rows,label)=>`<table><tr><th>${label}</th><th>n</th><th>Rata-rata</th>${DIMS.map(d=>`<th>${SHORT[d]}</th>`).join("")}</tr>`+rows.map(w=>`<tr><td>${esc(w.nama)}</td><td>${fmt(w.n)}</td>${heat(cell(w,"Total"))}${DIMS.map(d=>heat(cell(w,d))).join("")}</tr>`).join("")+`</table>`;
   $("unsur").innerHTML=tbl(R.unsur,"Unsur");
   $("demo").innerHTML=tbl(R.gender,"Jenis kelamin")+"<br>"+tbl(R.usia,"Usia");
-  $("butir").innerHTML=`<table><tr><th>Butir</th><th>Dimensi</th><th>Skor</th></tr>`+
-    R.butir.slice().sort((a,b)=>a.skor-b.skor).slice(0,10).map(b=>`<tr><td style="text-align:left">${esc(b.butir)}${b.dibalik?" <span class='sub'>(dibalik)</span>":""}</td><td>${esc(b.dimensi)}</td><td>${b.skor.toFixed(2)}</td></tr>`).join("")+`</table>`;
+  R.butir.forEach((b,i)=>b.no=i+1);
+  $("bDim").innerHTML+=[...new Set(R.butir.map(b=>b.dimensi))].map(d=>`<option>${esc(d)}</option>`).join("");
+  $("bDim").onchange=drawButir; drawButir();
 
   $("foot").textContent="Indeks dinyatakan dalam skala 0–4 (rata-rata skor butir; butir negatif dibalik). Indeks rata-rata = rata-rata enam dimensi. Data agregat; tidak memuat identitas atau jawaban individu.";
 }
@@ -349,6 +354,19 @@ function drawKec(){
     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{min:0,max:4,grid:{color:css("--line")}},y:{grid:{display:false}}}}});
 }
 
+/* ---------- hasil butir ---------- */
+let bKey="no",bDir=1;
+function drawButir(){
+  const f=$("bDim").value;
+  const rows=R.butir.filter(b=>!f||b.dimensi===f);
+  rows.sort((a,b)=>{const x=a[bKey],y=b[bKey];return (x>y?1:x<y?-1:0)*bDir||a.no-b.no});
+  $("bCount").textContent=`${rows.length} butir`;
+  const th=(k,l,al)=>`<th class="sortable" data-k="${k}"${al?` style="text-align:${al}"`:""}>${l}${bKey===k?(bDir>0?" ▲":" ▼"):""}</th>`;
+  $("tButir").innerHTML=`<tr>${th("no","No","right")}${th("dimensi","Dimensi","left")}${th("butir","Butir","left")}${th("skor","Skor")}</tr>`+
+    rows.map(b=>`<tr><td>${b.no}</td><td style="text-align:left;white-space:nowrap">${esc(b.dimensi)}</td><td style="text-align:left">${esc(b.butir)}${b.dibalik?" <span class='sub'>(dibalik)</span>":""}</td>${heat(b.skor)}</tr>`).join("");
+  $("tButir").querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;bDir=bKey===k?-bDir:1;bKey=k;drawButir()});
+}
+
 /* ---------- kelurahan ---------- */
 let sortKey="Total",sortDir=-1,kelRows=[];
 function drawKel(){
@@ -358,8 +376,8 @@ function drawKel(){
   kelRows=rows;
   rows.sort((a,b)=>{const x=val(a),y=val(b);return (x==null)-(y==null)||(x>y?1:x<y?-1:0)*sortDir});
   const th=(k,l)=>`<th class="sortable" data-k="${k}">${l}${sortKey===k?(sortDir>0?" ▲":" ▼"):""}</th>`;
-  $("tKel").innerHTML=`<tr>${th("nama","Kelurahan")}${th("kecamatan","Kecamatan")}${th("n","n")}${th("Total","Rata-rata")}${DIMS.map(d=>th(d,SHORT[d])).join("")}</tr>`+
-    rows.map(k=>`<tr><td>${esc(k.nama)}</td><td style="text-align:left">${esc(k.kecamatan)}</td><td>${fmt(k.n)}</td>${heat(cell(k,"Total"))}${DIMS.map(d=>heat(cell(k,d))).join("")}</tr>`).join("");
+  $("tKel").innerHTML=`<tr>${th("kecamatan","Kecamatan")}${th("nama","Kelurahan")}${th("n","n")}${th("Total","Rata-rata")}${DIMS.map(d=>th(d,SHORT[d])).join("")}</tr>`+
+    rows.map(k=>`<tr><td>${esc(k.kecamatan)}</td><td style="text-align:left">${esc(k.nama)}</td><td>${fmt(k.n)}</td>${heat(cell(k,"Total"))}${DIMS.map(d=>heat(cell(k,d))).join("")}</tr>`).join("");
   $("tKel").querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;sortDir=sortKey===k?-sortDir:(k==="nama"||k==="kecamatan"?1:-1);sortKey=k;drawKel()});
 }
 
