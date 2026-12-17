@@ -117,7 +117,7 @@
   <div class="hero">
     <div class="main">
       <div class="ring" id="ring"><div><span><b id="ringV">–</b><small>dari 4.00</small></span></div></div>
-      <div><div class="t">Indeks rata-rata</div><div class="big" id="ringLbl">–</div><p>Rata-rata keenam dimensi, skala 0–4.</p></div>
+      <div><div class="t">Indeks rata-rata</div><p>Rata-rata keenam dimensi, skala 0–4.</p></div>
     </div>
     <div class="mini" id="mini"></div>
   </div>
@@ -137,7 +137,7 @@
     <div class="controls">
       <label>Tingkat <select id="mapLevel"><option value="kecamatan">Kecamatan</option><option value="kelurahan">Kelurahan</option></select></label>
       <label>Ukuran <select id="mapDim"></select></label>
-      <span class="sub" style="font-size:12.5px">Gelap = nilai tinggi · abu-abu = tanpa data · pucat = &lt; 10 responden</span>
+      <span class="sub" style="font-size:12.5px">Gelap = nilai tinggi · abu-abu = tanpa data (Toleransi: &lt; 30 responden) · pucat = &lt; 10 responden</span>
     </div>
     <div id="map"></div>
   </div>
@@ -186,11 +186,14 @@
     <div class="card"><h2>Menurut unsur masyarakat</h2><div class="scroll" id="unsur"></div></div>
     <div class="card"><h2>Jenis kelamin & usia</h2><div class="scroll" id="demo"></div></div>
   </div>
+  <div class="card" style="margin-top:14px"><h2>Tingkat pendidikan</h2><div class="scroll" id="pendidikan"></div></div>
+  <div class="card" style="margin-top:14px"><h2>Agama<span class="hint">Lainnya = Konghucu dan Aliran Kepercayaan</span></h2><div class="scroll" id="agama"></div></div>
   <div class="card" style="margin-top:14px">
     <h2>Hasil butir kuesioner<span class="hint">skor rata-rata skala 0–4, butir negatif sudah dibalik · klik judul kolom untuk mengurutkan</span></h2>
     <div class="controls"><label>Dimensi <select id="bDim"><option value="">Semua</option></select></label><span class="sub" id="bCount" style="font-size:12.5px"></span></div>
     <div class="scroll" style="max-height:calc(100vh - 330px);min-height:320px"><table id="tButir"></table></div>
   </div>
+  <div class="card" style="margin-top:14px"><h2>Catatan metode</h2><ul id="metode" style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.6"></ul></div>
 </section>
 
 </main>
@@ -209,7 +212,6 @@ const fmt=n=>n.toLocaleString("id-ID");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const tone=v=>v>=3.4?css("--good"):v>=3.1?css("--accent"):v>=2.8?css("--warn"):css("--bad");
-const cat=v=>v>=3.4?"Sangat baik":v>=3.1?"Baik":v>=2.8?"Cukup":"Perlu perhatian";
 let R, charts={}, GEO={}, ready={};
 
 Promise.all(["results.json","kecamatan.geojson","kelurahan.geojson","wilayah.geojson"].map(f=>fetch("data/"+f).then(r=>{if(!r.ok)throw new Error(f);return r.json()})))
@@ -240,7 +242,6 @@ function init(){
 
   // hero
   $("ring").style.setProperty("--p",T.skor/4*100); $("ringV").textContent=T.skor.toFixed(2);
-  $("ringLbl").textContent=cat(T.skor);
   const nRW=Object.values(R.kelengkapan_rw.ringkasan).reduce((a,b)=>a+b,0);
   const stat=(l,v,s,c)=>`<div class="stat" style="--c:${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   $("mini").innerHTML=
@@ -295,11 +296,26 @@ function init(){
   sortableTable("tUnsur",grpCols("Unsur"),R.unsur);
   sortableTable("tGender",grpCols("Jenis kelamin"),R.gender);
   sortableTable("tUsia",grpCols("Usia"),R.usia);
+  $("pendidikan").innerHTML='<table id="tPendidikan"></table>';
+  const pctCols=label=>{const c=grpCols(label);return [...c.slice(0,2),{k:"persen",l:"%",v:r=>r.n/m.n_bersih*100,f:v=>v.toFixed(1)},...c.slice(2)]};
+  sortableTable("tPendidikan",pctCols("Pendidikan"),R.pendidikan);
+  $("agama").innerHTML='<table id="tAgama"></table>';
+  sortableTable("tAgama",pctCols("Agama").slice(0,3),R.agama);
   R.butir.forEach((b,i)=>b.no=i+1);
   $("bDim").innerHTML+=[...new Set(R.butir.map(b=>b.dimensi))].map(d=>`<option>${esc(d)}</option>`).join("");
   $("bDim").onchange=drawButir; drawButir();
 
-  $("foot").textContent="Indeks dinyatakan dalam skala 0–4 (rata-rata skor butir; butir negatif dibalik). Indeks rata-rata = rata-rata enam dimensi. Data agregat; tidak memuat identitas atau jawaban individu.";
+  // catatan metode
+  $("metode").innerHTML=[
+    ...(m.butir_dikeluarkan||[]).map(b=>`Satu butir Narkoba tidak dihitung dalam indeks karena pada 2025 butir ini menanyakan niat, bukan pengalaman: “${esc(b)}”.`),
+    "Butir “tingginya angka kriminalitas membuat masyarakat tidak percaya kepada hukum” dibalik arah skornya, seperti pada 2025.",
+    "Responden dengan jawaban sama persis pada semua butir berskala setuju, termasuk butir negatif, dikeluarkan.",
+    "Tanpa ketiga penyesuaian di atas, indeks rata-rata adalah 3.36.",
+    `Butir Toleransi baru terisi sejak 13 November 2026, sehingga skornya berasal dari ${fmt(R.dimensi.Toleransi.n)} responden. Skor Toleransi kelurahan dengan kurang dari 30 responden tidak ditampilkan, tetapi tetap dihitung dalam rata-ratanya. Kelurahan tanpa data Toleransi dihitung dari lima dimensi lain.`,
+    "Responden dipilih dengan kuota peran di tiap RW, sehingga hasilnya tidak dapat digeneralisasi langsung ke seluruh penduduk Surabaya."
+  ].map(t=>`<li>${t}</li>`).join("");
+
+  $("foot").textContent="Tim Survei Indeks Wasbang Universitas Negeri Surabaya © 2026";
 }
 
 /* ---------- peta ---------- */

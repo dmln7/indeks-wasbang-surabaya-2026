@@ -10,12 +10,18 @@ cells = []
 cells.append(md("""
 # Indeks Wawasan Kebangsaan & Kamtibmas Kota Surabaya 2026
 
-Notebook ini: (1) membaca ekspor respons Microsoft Forms (boleh beberapa berkas, mis. 1-5000, 5001-10000, ...), (2) membersihkan data (duplikasi, waktu pengisian terlalu singkat),
+Notebook ini: (1) membaca ekspor respons Microsoft Forms (boleh beberapa berkas, mis. 1-5000, 5001-10000, ...), (2) membersihkan data (duplikasi, waktu pengisian terlalu singkat, jawaban seragam),
 (3) memeriksa kelengkapan per RW, (4) menghitung skor 1-4 dan indeks 0-100 untuk enam dimensi, dan
 (5) mengekspor **agregat saja** ke `results.json` untuk dashboard (tanpa data individu).
 
 **Metode (mengikuti LAPORAN SURVEI 2025):** Sangat Tidak Setuju = 1 ... Sangat Setuju = 4; butir negatif dibalik;
 skor dimensi per responden = rata-rata butir; indeks = (rata-rata skor - 1) / (4 - 1) x 100.
+
+**Penyesuaian 2026:** (a) butir "pernah melaporkan atau membantu..." (Narkoba) dikeluarkan dari skor karena mengukur pengalaman
+dengan skala frekuensi, tidak setara dengan butir 2025; (b) butir "tingginya angka kriminalitas membuat masyarakat tidak percaya
+kepada hukum" dibalik seperti pada 2025. Tanpa kedua penyesuaian ini, indeks rata-rata adalah 3,364.
+(c) responden yang menjawab sama persis pada semua 50 butir berskala setuju, termasuk butir negatif, dibuang (569 responden;
+indeks 3,416 menjadi 3,422).
 
 **Cara pakai di Colab:** jalankan sel pertama, lalu unggah **semua** berkas `.xlsx` ekspor Forms sekaligus saat diminta.
 """))
@@ -29,6 +35,7 @@ warnings.filterwarnings("ignore")
 # ---------------- PARAMETER (ubah di sini) ----------------
 MIN_DURATION_RATIO = 0.40      # buang respons dengan durasi < 40% median
 MIN_DURATION_FIXED = None      # atau isi detik tetap, mis. 218 (= 3 menit 38 detik); None = pakai rasio median
+MIN_N_TOLERANSI = 30           # skor Toleransi kelurahan disembunyikan jika respondennya di bawah ini
 TARGET_PER_RW = 20             # target responden per RW (LAPORAN SURVEI 2025)
 # -----------------------------------------------------------
 
@@ -85,9 +92,18 @@ REVERSE_KEYWORDS = [
     "merasa tidak perlu ikut campur",
     "saya mengalami tindak kejahatan",
     "pencurian dan perampokan terjadi",
+    "membuat masyarakat tidak percaya kepada hukum",   # dibalik seperti pada notebook 2025
 ]
 REVERSE = [c for c in LIK if any(k.lower() in c.lower() for k in REVERSE_KEYWORDS)]
 assert len(REVERSE) == len(REVERSE_KEYWORDS), (len(REVERSE), REVERSE)
+
+# Butir yang dikeluarkan dari skor. Alasan: pada 2025 butir ini berupa niat ("Saya akan melaporkan", skala setuju),
+# sedangkan pada 2026 berupa pengalaman (skala frekuensi); korelasinya dengan butir Narkoba lain sekitar -0,07.
+EXCLUDE_KEYWORDS = ["pernah melaporkan atau membantu seseorang"]
+EXCLUDE = [c for c in LIK if any(k.lower() in c.lower() for k in EXCLUDE_KEYWORDS)]
+assert len(EXCLUDE) == len(EXCLUDE_KEYWORDS), (len(EXCLUDE), EXCLUDE)
+DIMS = {d: [c for c in cs if c not in EXCLUDE] for d, cs in DIMS.items()}
+ITEMS = [c for cs in DIMS.values() for c in cs]      # butir yang dihitung dalam indeks
 
 AGREE = {"Sangat Tidak Setuju": 1, "Tidak Setuju": 2, "Setuju": 3, "Sangat Setuju": 4}
 # Frekuensi: Q71 (melaporkan/membantu) berlabel 'Pernah'; Q96-97 berlabel 'Jarang'
@@ -125,6 +141,15 @@ too_fast = df["durasi_detik"] < cutoff
 n_fast = int(too_fast.sum())
 df = df[~too_fast].copy()
 funnel.append((f"Setelah buang durasi < {cutoff:.0f} detik", len(df)))
+
+# (d) Jawaban seragam: semua butir berskala setuju (termasuk butir negatif) dijawab sama persis
+AGREE_ITEMS = [c for c in LIK if set(df[c].dropna().unique()) <= set(AGREE)]   # tanpa 3 butir frekuensi
+assert len(AGREE_ITEMS) == 50, len(AGREE_ITEMS)
+uniform = df[AGREE_ITEMS].nunique(axis=1) == 1
+n_uniform = int(uniform.sum())
+df = df[~uniform].copy()
+funnel.append(("Setelah buang jawaban seragam di semua butir", len(df)))
+print(f"Jawaban seragam dibuang: {n_uniform}")
 
 print(f"Median durasi : {median_dur:.0f} detik ({int(median_dur//60)} mnt {int(median_dur%60)} dtk)")
 print(f"Batas durasi  : {cutoff:.0f} detik ({int(cutoff//60)} mnt {int(cutoff%60)} dtk)")
@@ -227,9 +252,23 @@ kel_df = df[["Wilayah", "Kecamatan", "Kelurahan_"]].copy()
 kel = agg(["Kecamatan", "Kelurahan_"])
 for r in kel:
     r["kecamatan"], r["nama"] = r["nama"].split(" / ", 1)
+    if r["Toleransi"] and r["Toleransi"]["n"] < MIN_N_TOLERANSI:
+        r["Toleransi"] = None      # hanya disembunyikan; rata-rata kelurahan (Total) tidak diubah
 
 age = pd.cut(df["Usia"], [0, 30, 44, 59, 200], labels=["≤30", "31–44", "45–59", "60+"])
 df["Kelompok Usia"] = age.astype(str)
+
+PENDIDIKAN = {"Tidak/belum tamat SD": "SD ke bawah", "SD": "SD ke bawah", "SMP": "SMP", "SMA": "SMA/SMK", "SMK": "SMA/SMK",
+              "D1": "D1–D3", "D2": "D1–D3", "D3": "D1–D3", "D4/Sarjana Terapan": "D4/S1", "S1": "D4/S1", "S2": "S2/S3", "S3": "S2/S3"}
+df["Pendidikan"] = df["Tingkat Pendidikan Tertinggi"].map(PENDIDIKAN)
+assert df["Pendidikan"].notna().all(), df.loc[df["Pendidikan"].isna(), "Tingkat Pendidikan Tertinggi"].unique()
+urut_pendidikan = list(dict.fromkeys(PENDIDIKAN.values()))      # rendah ke tinggi
+
+# Konghucu dan Aliran Kepercayaan digabung karena respondennya sangat sedikit
+AGAMA = {"Islam": "Islam", "Kristen": "Kristen", "Katolik": "Katolik", "Hindu": "Hindu", "Budha": "Buddha",
+         "Konghuchu": "Lainnya", "Aliran Kepercayaan": "Lainnya"}
+df["Agama_"] = df["Agama"].map(AGAMA)
+assert df["Agama_"].notna().all(), df.loc[df["Agama_"].isna(), "Agama"].unique()
 
 cov_kec = (rw.groupby("Kecamatan").agg(rw=("RW", "size"), lengkap=("status", lambda s: int((s == "Lengkap").sum())),
                                        sebagian=("status", lambda s: int((s == "Sebagian").sum())),
@@ -246,24 +285,28 @@ results = {
         "target_per_rw": TARGET_PER_RW,
         "periode": [str(raw["Start time"].min().date()), str(raw["Start time"].max().date())],
         "metode": "Skor 1-4, butir negatif dibalik; indeks = (skor-1)/3*100",
+        "butir_dikeluarkan": [c.strip() for c in EXCLUDE],
     },
     "cleaning": [{"tahap": t, "n": int(n)} for t, n in funnel],
     "dimensi": {d: {"skor": float(tbl.loc[d, "Skor (1-4)"]), "indeks": float(tbl.loc[d, "Indeks (0-100)"]),
                    "alpha": None if pd.isna(tbl.loc[d, "Cronbach α"]) else float(tbl.loc[d, "Cronbach α"]),
                    "n": int(tbl.loc[d, "N"])} for d in DIMS},
-    "komposit": composites({d: float(tbl.loc[d, "Skor (1-4)"]) for d in DIMS}, len(df)),
+    "komposit": composites({d: float(dim_score[d].mean()) for d in DIMS}, len(df)),   # dari skor yang belum dibulatkan
     "wilayah": agg("Wilayah"),
     "kecamatan": kec,
     "kelurahan": kel,
     "unsur": agg("Unsur Masyarakat"),
     "gender": agg("Jenis Kelamin"),
-    "usia": agg("Kelompok Usia"),
+    "usia": sorted(agg("Kelompok Usia"), key=lambda r: ["≤30", "31–44", "45–59", "60+"].index(r["nama"])),
+    "pendidikan": sorted(agg("Pendidikan"), key=lambda r: urut_pendidikan.index(r["nama"])),
+    # hanya jumlah: skor per agama sengaja tidak diekspor ke situs publik
+    "agama": sorted(({"nama": k, "n": int(v)} for k, v in df["Agama_"].value_counts().items()), key=lambda r: (r["nama"] == "Lainnya", -r["n"])),
     "kelengkapan_rw": {
         "ringkasan": {k: int(v) for k, v in rw["status"].value_counts().items()},
         "kecamatan": cov_kec.rename(columns={"Kecamatan": "nama"}).to_dict("records"),
     },
     "butir": [{"dimensi": d, "butir": t, "dibalik": r, "skor": round(float(S[c].mean()), 2)}
-              for (d, t, r), c in zip(item_rows, LIK)],
+              for (d, t, r), c in zip(item_rows, ITEMS)],
 }
 with open("results.json", "w") as f:
     json.dump(results, f, ensure_ascii=False, indent=1)
